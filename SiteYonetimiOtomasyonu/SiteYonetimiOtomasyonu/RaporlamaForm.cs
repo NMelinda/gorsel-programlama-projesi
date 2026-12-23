@@ -15,6 +15,13 @@ namespace SiteYonetimiOtomasyonu
         {
             InitializeComponent();
             anaForm = _anaForm;
+
+            // Ekran X ile kapatılırsa da önceki ekrana dön; yoksa program gizli açık kalır
+            FormClosed += (s, e) =>
+            {
+                if (e.CloseReason == CloseReason.UserClosing)
+                    anaForm.Show();
+            };
         }
 
         private void RaporlamaForm_Load(object sender, EventArgs e)
@@ -30,11 +37,26 @@ namespace SiteYonetimiOtomasyonu
                     cmbBloklar.DisplayMember = "BlokAdi";
                     cmbBloklar.ValueMember = "BlokID";
                     cmbBloklar.DataSource = dt;
+
+                    // Grafik için aidat veya gider kaydı olan yıllar (en yeni başta)
+                    SqlCommand cmdYil = new SqlCommand(@"
+                        SELECT YEAR(OdemeTarihi) AS Yil FROM Aidatlar WHERE OdemeDurumu = 1 AND OdemeTarihi IS NOT NULL
+                        UNION
+                        SELECT YEAR(Tarih) FROM Giderler
+                        ORDER BY Yil DESC", conn);
+                    conn.Open();
+                    using (SqlDataReader reader = cmdYil.ExecuteReader())
+                        while (reader.Read())
+                            cmbYil.Items.Add(reader.GetInt32(0));
+
+                    if (cmbYil.Items.Count == 0)
+                        cmbYil.Items.Add(DateTime.Now.Year);
+                    cmbYil.SelectedIndex = 0;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Blok verileri yüklenirken hata oluştu: " + ex.Message);
+                MessageBox.Show("Rapor verileri yüklenirken hata oluştu: " + ex.Message);
             }
         }
 
@@ -106,6 +128,13 @@ namespace SiteYonetimiOtomasyonu
         {
             try
             {
+                if (cmbYil.SelectedItem == null)
+                {
+                    MessageBox.Show("Lütfen bir yıl seçin.");
+                    return;
+                }
+                int yil = (int)cmbYil.SelectedItem;
+
                 chart1.Series.Clear();
 
                 Series aidatSerisi = new Series("Aidat Geliri") { ChartType = SeriesChartType.Column };
@@ -121,8 +150,9 @@ namespace SiteYonetimiOtomasyonu
                     SqlCommand cmdAidat = new SqlCommand(@"
                         SELECT MONTH(OdemeTarihi) AS Ay, SUM(Tutar) AS AidatGeliri
                         FROM Aidatlar
-                        WHERE OdemeDurumu = 1 AND OdemeTarihi IS NOT NULL
+                        WHERE OdemeDurumu = 1 AND YEAR(OdemeTarihi) = @Yil
                         GROUP BY MONTH(OdemeTarihi)", conn);
+                    cmdAidat.Parameters.AddWithValue("@Yil", yil);
                     SqlDataReader reader1 = cmdAidat.ExecuteReader();
                     while (reader1.Read())
                         aidatData[reader1.GetInt32(0)] = reader1.GetDecimal(1);
@@ -131,7 +161,9 @@ namespace SiteYonetimiOtomasyonu
                     SqlCommand cmdGider = new SqlCommand(@"
                         SELECT MONTH(Tarih) AS Ay, SUM(Tutar) AS GiderToplami
                         FROM Giderler
+                        WHERE YEAR(Tarih) = @Yil
                         GROUP BY MONTH(Tarih)", conn);
+                    cmdGider.Parameters.AddWithValue("@Yil", yil);
                     SqlDataReader reader2 = cmdGider.ExecuteReader();
                     while (reader2.Read())
                         giderData[reader2.GetInt32(0)] = reader2.GetDecimal(1);

@@ -19,6 +19,13 @@ namespace SiteYonetimiOtomasyonu
         {
             InitializeComponent();
             anaForm = _anaForm;
+
+            // Ekran X ile kapatılırsa da önceki ekrana dön; yoksa program gizli açık kalır
+            FormClosed += (s, e) =>
+            {
+                if (e.CloseReason == CloseReason.UserClosing)
+                    anaForm.Show();
+            };
         }
 
         private void PersonelForm_Load(object sender, EventArgs e)

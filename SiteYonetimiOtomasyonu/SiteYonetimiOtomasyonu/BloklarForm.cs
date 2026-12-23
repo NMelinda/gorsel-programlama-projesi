@@ -13,6 +13,13 @@ namespace SiteYonetimiOtomasyonu
         {
             InitializeComponent();
             anaForm = _anaForm;
+
+            // Ekran X ile kapatılırsa da önceki ekrana dön; yoksa program gizli açık kalır
+            FormClosed += (s, e) =>
+            {
+                if (e.CloseReason == CloseReason.UserClosing)
+                    anaForm.Show();
+            };
         }
 
         private void btnListele_Click(object sender, EventArgs e)
@@ -33,6 +40,45 @@ namespace SiteYonetimiOtomasyonu
             catch (Exception ex)
             {
                 MessageBox.Show("Listeleme hatası: " + ex.Message);
+            }
+        }
+
+        private void btnKaydet_Click(object sender, EventArgs e)
+        {
+            string blokAdi = txtBlokAdi.Text.Trim();
+            if (blokAdi == "")
+            {
+                MessageBox.Show("Lütfen blok adını girin.");
+                return;
+            }
+
+            try
+            {
+                int eklenen;
+                using (SqlConnection conn = new SqlConnection(Veritabani.BaglantiCumlesi))
+                {
+                    // Aynı adda blok varsa kayıt eklenmez
+                    string sql = "INSERT INTO Bloklar (BlokAdi) SELECT @BlokAdi WHERE NOT EXISTS (SELECT 1 FROM Bloklar WHERE BlokAdi = @BlokAdi)";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+                    cmd.Parameters.Add("@BlokAdi", SqlDbType.NVarChar, 10).Value = blokAdi;
+
+                    conn.Open();
+                    eklenen = cmd.ExecuteNonQuery();
+                }
+
+                if (eklenen == 0)
+                {
+                    MessageBox.Show("Bu adda bir blok zaten var.");
+                    return;
+                }
+
+                MessageBox.Show("Blok eklendi.");
+                txtBlokAdi.Clear();
+                btnListele.PerformClick();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Blok eklenirken hata: " + ex.Message);
             }
         }
 

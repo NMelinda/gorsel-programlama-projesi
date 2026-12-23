@@ -32,6 +32,9 @@
             this.btnListele = new System.Windows.Forms.Button();
             this.btnDaireler = new System.Windows.Forms.Button();
             this.btnAnaSayfa = new System.Windows.Forms.Button();
+            this.lblBlokAdi = new System.Windows.Forms.Label();
+            this.txtBlokAdi = new System.Windows.Forms.TextBox();
+            this.btnKaydet = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -74,11 +77,41 @@
             this.btnAnaSayfa.UseVisualStyleBackColor = true;
             this.btnAnaSayfa.Click += new System.EventHandler(this.btnAnaSayfa_Click);
             // 
+            // lblBlokAdi
+            // 
+            this.lblBlokAdi.AutoSize = true;
+            this.lblBlokAdi.Location = new System.Drawing.Point(230, 17);
+            this.lblBlokAdi.Name = "lblBlokAdi";
+            this.lblBlokAdi.Size = new System.Drawing.Size(49, 13);
+            this.lblBlokAdi.TabIndex = 3;
+            this.lblBlokAdi.Text = "Blok Adı:";
+            // 
+            // txtBlokAdi
+            // 
+            this.txtBlokAdi.Location = new System.Drawing.Point(285, 13);
+            this.txtBlokAdi.MaxLength = 10;
+            this.txtBlokAdi.Name = "txtBlokAdi";
+            this.txtBlokAdi.Size = new System.Drawing.Size(100, 20);
+            this.txtBlokAdi.TabIndex = 4;
+            // 
+            // btnKaydet
+            // 
+            this.btnKaydet.Location = new System.Drawing.Point(395, 12);
+            this.btnKaydet.Name = "btnKaydet";
+            this.btnKaydet.Size = new System.Drawing.Size(75, 23);
+            this.btnKaydet.TabIndex = 5;
+            this.btnKaydet.Text = "Kaydet";
+            this.btnKaydet.UseVisualStyleBackColor = true;
+            this.btnKaydet.Click += new System.EventHandler(this.btnKaydet_Click);
+            // 
             // BloklarForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnKaydet);
+            this.Controls.Add(this.txtBlokAdi);
+            this.Controls.Add(this.lblBlokAdi);
             this.Controls.Add(this.btnAnaSayfa);
             this.Controls.Add(this.btnDaireler);
             this.Controls.Add(this.btnListele);
@@ -87,6 +120,7 @@
             this.Text = "BloklarForm";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -96,5 +130,8 @@
         private System.Windows.Forms.Button btnListele;
         private System.Windows.Forms.Button btnDaireler;
         private System.Windows.Forms.Button btnAnaSayfa;
+        private System.Windows.Forms.Label lblBlokAdi;
+        private System.Windows.Forms.TextBox txtBlokAdi;
+        private System.Windows.Forms.Button btnKaydet;
     }
 }

@@ -10,11 +10,11 @@
 
 ## Özellikler
 
-- Blokları listeleme ve seçilen bloğun dairelerine geçiş
+- Blok ekleme, listeleme ve seçilen bloğun dairelerine geçiş
 - Daire ekleme, dairenin aidatlarını görme ve ödeme kaydetme
 - Personel ve gider ekleme, ada göre filtreleme
 - Güvenlik vardiyası planlama; personel, gün ve vardiyaya göre filtreleme
-- Toplam ve blok bazında aidat raporu, ödenmemiş aidat listesi, aylık gelir-gider grafiği
+- Toplam ve blok bazında aidat raporu, ödenmemiş aidat listesi, seçilen yıl için aylık gelir-gider grafiği
 - Parametreli SQL sorguları, saklı yordamlar ve fonksiyonlar
 
 ## Ekranlar
@@ -25,7 +25,7 @@
 | **Güvenlik vardiyası** | **Giderler** |
 | ![Güvenlik vardiyası](ekran-goruntuleri/guvenlik-vardiya.png) | ![Giderler](ekran-goruntuleri/giderler.png) |
 
-Ekranlardaki kişiler örnek veridir.
+Ekranlardaki kişiler örnek veridir. Görüntüler Haziran 2025 sürümündendir; blok ekleme ve yıl seçimi sonradan eklendi.
 
 ## Kurulum
 
